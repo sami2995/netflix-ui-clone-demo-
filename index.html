@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Streaming Service UI Demo (Educational frontend clone only)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: black;
+            color: white;
+        }
+        .btn-signin {
+            background-color: white;
+            color: black;
+            border-radius: 20px;
+            padding: 5px 15px;
+        }
+        .btn-signin:hover {
+            background-color:white ;
+        }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c') no-repeat center center/cover;            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        .hero p {
+            font-size: 1.5rem;
+        }
+        .email-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .email-box input {
+            padding: 15px;
+            flex: 1;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+        }
+        .btn-start {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+        }
+        .btn-start:hover {
+            background-color: darkred;
+        }
+        .netflix-logo {
+            height: 45px;
+        }
+
+        .movie-row {
+            margin-bottom: 30px;
+        }
+        
+        .movie-card {
+            transition: transform 0.3s;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .movie-card:hover {
+            transform: scale(1.05);
+        }
+
+        .reasons-section {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 40px 0;
+}
+
+.reason-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 120px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.reason-card:hover {
+    transform: scale(1.05);
+}
+
+.reason-card span {
+    font-size: 2.5rem;
+    margin-top: 10px;
+}
+.faq-section {
+            max-width: 800px;
+            margin: auto;
+            padding: 60px 20px;
+            background: #000;
+        }
+        .accordion-button {
+            background-color: #2d2d2d;
+            color: white;
+            font-size: 1.2rem;
+            padding: 20px;
+        }
+        .accordion-button:focus {
+            box-shadow: none;
+        }
+        .accordion-item {
+            background-color: #2d2d2d;
+            border: none;
+            margin-bottom: 10px;
+        }
+        
+        .accordion-body {
+            padding: 20px;
+            color: white;
+            background-color: #2d2d2d;
+        }
+        .email-signup {
+            background: #000;
+            padding: 60px 0;
+            text-align: center;
+            border-top: 8px solid #222;
+        }
+        
+        .email-signup p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+    </style>
+</head>
+<body>
+    
+
+    <nav class="navbar px-3 py-2">
+       
+<div class="demo-logo" style="font-size: 2rem; font-weight: bold; color: #f6121d;">
+    NETFLIX
+  </div>
+        <div>
+            <button class="btn btn-secondary" 
+                    onclick="alert('This is a demo - no actual sign in functionality')">
+                 Sign In
+            </button>
+        </div>
+    </nav>
+
+
+    <section class="hero">
+        <h1>Unlimited movies, TV shows, and more</h1>
+        <p>Starts at USD 2.99. Cancel anytime.</p>
+        <p>Ready to watch? Enter your email to create or restart your membership.</p>
+        <div class="email-box">
+            <input type="email" placeholder="Email address">
+            <button class="btn btn-start">Get Started ></button>
+        </div>
+    </section>
+
+    <div class="movie-row">
+        <h4>Trending now</h4>
+        <div class="row flex-nowrap overflow-auto py-3">
+          <div class="col-2">
+            <div class="position-relative">
+              <img src="images/prision.png" 
+                   class="img-fluid movie-card" 
+                   alt="Demo content placeholder">
+              <div class="position-absolute top-0 start-0 bg-dark text-white px-2 small">
+              </div>
+            </div>
+          </div>
+          <div class="col-2">
+            <div class="position-relative">
+              <img src="images/images.jpg" 
+                   class="img-fluid movie-card" 
+                   alt="Demo content placeholder">
+              <div class="position-absolute top-0 start-0 bg-dark text-white px-2 small">
+              </div>
+            </div>
+          </div>
+          <div class="col-2">
+            <div class="position-relative">
+              <img src="images/st.jpg" 
+                   class="img-fluid movie-card" 
+                   alt="Demo content placeholder">
+              <div class="position-absolute top-0 start-0 bg-dark text-white px-2 small">
+              </div>
+            </div>
+          </div>
+          <div class="col-2">
+            <div class="position-relative">
+              <img src="images/money.jpg" 
+                   class="img-fluid movie-card" 
+                   alt="Demo content placeholder">
+              <div class="position-absolute top-0 start-0 bg-dark text-white px-2 small">
+              </div>
+            </div>
+          </div>
+          
+         
+        </div>
+        
+        <p class="text-center text-muted small mt-3">
+          These represent UI elements only - no actual movie content
+        </p>
+      </div>
+      </div>
+
+        <div class="reasons-section py-5">
+            <h2 class="text-center text-white mb-5 fw-bold">More Reasons to Join</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-5 col-lg-3 mb-4">
+                    <div class="reason-card">
+                        <h5>Cancel or switch plans anytime</h5>
+                        <span>🤝</span>
+                    </div>
+                </div>
+                <div class="col-md-5 col-lg-3 mb-4">
+                    <div class="reason-card">
+                        <h5>A safe place just for kids</h5>
+                        <span>❤️</span>
+                    </div>
+                </div>
+                <div class="col-md-5 col-lg-3 mb-4">
+                    <div class="reason-card">
+                        <h5>Watch on your favorite devices</h5>
+                        <span>💻</span>
+                    </div>
+                </div>
+                <div class="col-md-5 col-lg-3 mb-4">
+                    <div class="reason-card">
+                        <h5>Stories tailored to your taste</h5>
+                        <span>🌟</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="faq-section">
+            <h2 class="text-center mb-4">Frequently Asked Questions</h2>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                            What is Netflix?
+                        </button>
+                    </h3>
+                    <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries, and more on thousands of internet-connected devices.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                            How much does Netflix cost?
+                        </button>
+                    </h3>
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from $9.99 to $19.99 a month. No extra costs, no contracts.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                            Where can I watch?
+                        </button>
+                    </h3>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer or on any internet-connected device that offers the Netflix app.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                            How do I cancel?
+                        </button>
+                    </h3>
+                    <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Netflix is flexible. There are no pesky contracts and no commitments. You can easily cancel your account online in two clicks. There are no cancellation fees - start or stop your account anytime.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+                            What can I watch on Netflix?
+                        </button>
+                    </h3>
+                    <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Netflix has an extensive library of feature films, documentaries, TV shows, anime, award-winning Netflix originals, and more. Watch as much as you want, anytime you want.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item ">
+                    <h3 class="accordion-header" >
+                        <button class="accordion-button " type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix">
+                            Is Netflix good for kids?
+                        </button>
+                    </h3>
+                    <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body ">
+                            The Netflix Kids experience is included in your membership to give parents control while kids enjoy family-friendly TV shows and movies in their own space. Kids profiles come with PIN-protected parental controls.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <div class="email-signup">
+        <div class="container">
+            <p>Ready to watch? Enter your email to create or restart your membership.</p>
+            <div class="email-box mx-auto">
+                <input type="email" placeholder="Email address">
+                <button class="btn btn-start">Get Started <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+
+    
+    <footer class="mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6 mb-4">
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">FAQ</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Investor Relations</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Privacy</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Speed Test</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Help Center</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Jobs</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Cookie Preferences</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Legal Notices</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Account</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Ways to Watch</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Corporate Information</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Only on Netflix</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Media Center</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Terms of Use</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-4">
+                <div class="dropdown d-inline-block">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown">
+                        <i class="fas fa-globe me-2"></i>English
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">English</a></li>
+                        
+                    </ul>
+                </div>
+                <p class="text-secondary mt-3">  
+                    This is an educational demonstration only. Not affiliated with any streaming service.<br>
+                    Created for portfolio purposes - no real functionality exists.</p>
+            </div>
+        </div>
+    </footer> 
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
